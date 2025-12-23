@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Games Studio | Game Showcase</title>
+    <meta name="description" content="Showcase of amazing pixelated 3D video games">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0 overflow-hidden" id="bg-container">
+        <div class="pixel-bg"></div>
+        <div class="stars"></div>
+        <div class="floating-pixels"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-50 pixel-border-bottom">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="logo-container glitch" data-text="PIXEL GAMES">
+                    <h1 class="text-2xl md:text-3xl pixel-font">PIXEL GAMES</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link pixel-font text-sm hover:text-cyan-400 transition-colors">HOME</a>
+                    <a href="#games" class="nav-link pixel-font text-sm hover:text-cyan-400 transition-colors">GAMES</a>
+                    <a href="#about" class="nav-link pixel-font text-sm hover:text-cyan-400 transition-colors">ABOUT</a>
+                    <a href="#contact" class="nav-link pixel-font text-sm hover:text-cyan-400 transition-colors">CONTACT</a>
+                </div>
+                <button id="menu-toggle" class="md:hidden pixel-button">
+                    <span class="text-2xl">☰</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 pixel-border">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#home" class="block pixel-font text-sm hover:text-cyan-400 transition-colors">HOME</a>
+                <a href="#games" class="block pixel-font text-sm hover:text-cyan-400 transition-colors">GAMES</a>
+                <a href="#about" class="block pixel-font text-sm hover:text-cyan-400 transition-colors">ABOUT</a>
+                <a href="#contact" class="block pixel-font text-sm hover:text-cyan-400 transition-colors">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative z-10 min-h-screen flex items-center justify-center px-6">
+        <div class="text-center">
+            <div class="hero-title-container">
+                <h2 class="text-4xl md:text-7xl pixel-font mb-6 glitch hero-title" data-text="GAME SHOWCASE">
+                    GAME SHOWCASE
+                </h2>
+            </div>
+            <p class="text-lg md:text-2xl mb-8 pixel-font-small text-cyan-300 typing-effect">
+                ENTER THE PIXEL DIMENSION
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#games" class="pixel-button-large bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                    <span class="pixel-font text-sm">VIEW GAMES</span>
+                </a>
+                <a href="#about" class="pixel-button-large bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700">
+                    <span class="pixel-font text-sm">LEARN MORE</span>
+                </a>
+            </div>
+            
+            <!-- Animated Pixel Character -->
+            <div class="mt-12">
+                <div class="pixel-character mx-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Grid Section -->
+    <section id="games" class="relative z-10 py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-5xl pixel-font text-center mb-12 glitch" data-text="FEATURED GAMES">
+                FEATURED GAMES
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Game Card 1 -->
+                <div class="game-card pixel-border">
+                    <div class="game-card-inner">
+                        <div class="game-image-container">
+                            <div class="game-placeholder bg-gradient-to-br from-purple-600 via-pink-500 to-red-500">
+                                <div class="placeholder-icon">🎮</div>
+                                <p class="pixel-font-small text-xs mt-2">GAME IMAGE 1</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl pixel-font mb-3 text-cyan-400">PIXEL QUEST</h3>
+                            <p class="text-sm mb-4 pixel-font-small">An epic adventure through pixelated worlds filled with mystery and danger.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="pixel-tag">RPG</span>
+                                <span class="pixel-tag">ADVENTURE</span>
+                                <span class="pixel-tag">3D</span>
+                            </div>
+                            <button class="pixel-button-small w-full bg-purple-600 hover:bg-purple-700">
+                                <span class="pixel-font text-xs">PLAY NOW</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Card 2 -->
+                <div class="game-card pixel-border">
+                    <div class="game-card-inner">
+                        <div class="game-image-container">
+                            <div class="game-placeholder bg-gradient-to-br from-cyan-600 via-blue-500 to-indigo-600">
+                                <div class="placeholder-icon">🕹️</div>
+                                <p class="pixel-font-small text-xs mt-2">GAME IMAGE 2</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl pixel-font mb-3 text-cyan-400">NEON RUNNER</h3>
+                            <p class="text-sm mb-4 pixel-font-small">Speed through cyberpunk cities in this fast-paced endless runner.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="pixel-tag">ARCADE</span>
+                                <span class="pixel-tag">ACTION</span>
+                                <span class="pixel-tag">FAST</span>
+                            </div>
+                            <button class="pixel-button-small w-full bg-cyan-600 hover:bg-cyan-700">
+                                <span class="pixel-font text-xs">PLAY NOW</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Card 3 -->
+                <div class="game-card pixel-border">
+                    <div class="game-card-inner">
+                        <div class="game-image-container">
+                            <div class="game-placeholder bg-gradient-to-br from-green-600 via-emerald-500 to-teal-600">
+                                <div class="placeholder-icon">👾</div>
+                                <p class="pixel-font-small text-xs mt-2">GAME IMAGE 3</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl pixel-font mb-3 text-cyan-400">SPACE INVADERS 3D</h3>
+                            <p class="text-sm mb-4 pixel-font-small">Classic arcade action reimagined with stunning 3D pixel art.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="pixel-tag">SHOOTER</span>
+                                <span class="pixel-tag">CLASSIC</span>
+                                <span class="pixel-tag">RETRO</span>
+                            </div>
+                            <button class="pixel-button-small w-full bg-green-600 hover:bg-green-700">
+                                <span class="pixel-font text-xs">PLAY NOW</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Card 4 -->
+                <div class="game-card pixel-border">
+                    <div class="game-card-inner">
+                        <div class="game-image-container">
+                            <div class="game-placeholder bg-gradient-to-br from-orange-600 via-red-500 to-pink-600">
+                                <div class="placeholder-icon">🔥</div>
+                                <p class="pixel-font-small text-xs mt-2">GAME IMAGE 4</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl pixel-font mb-3 text-cyan-400">DUNGEON CRAWLER</h3>
+                            <p class="text-sm mb-4 pixel-font-small">Explore dangerous dungeons and defeat powerful bosses.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="pixel-tag">ROGUELIKE</span>
+                                <span class="pixel-tag">DUNGEON</span>
+                                <span class="pixel-tag">HARD</span>
+                            </div>
+                            <button class="pixel-button-small w-full bg-orange-600 hover:bg-orange-700">
+                                <span class="pixel-font text-xs">PLAY NOW</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Card 5 -->
+                <div class="game-card pixel-border">
+                    <div class="game-card-inner">
+                        <div class="game-image-container">
+                            <div class="game-placeholder bg-gradient-to-br from-yellow-600 via-amber-500 to-orange-600">
+                                <div class="placeholder-icon">⚔️</div>
+                                <p class="pixel-font-small text-xs mt-2">GAME IMAGE 5</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl pixel-font mb-3 text-cyan-400">PIXEL WARRIORS</h3>
+                            <p class="text-sm mb-4 pixel-font-small">Battle in intense multiplayer arena combat.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="pixel-tag">PVP</span>
+                                <span class="pixel-tag">FIGHTER</span>
+                                <span class="pixel-tag">ONLINE</span>
+                            </div>
+                            <button class="pixel-button-small w-full bg-yellow-600 hover:bg-yellow-700">
+                                <span class="pixel-font text-xs">PLAY NOW</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Card 6 -->
+                <div class="game-card pixel-border">
+                    <div class="game-card-inner">
+                        <div class="game-image-container">
+                            <div class="game-placeholder bg-gradient-to-br from-indigo-600 via-purple-500 to-pink-600">
+                                <div class="placeholder-icon">🌟</div>
+                                <p class="pixel-font-small text-xs mt-2">GAME IMAGE 6</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl pixel-font mb-3 text-cyan-400">COSMIC BUILDER</h3>
+                            <p class="text-sm mb-4 pixel-font-small">Build and manage your own pixel universe.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="pixel-tag">SANDBOX</span>
+                                <span class="pixel-tag">CREATIVE</span>
+                                <span class="pixel-tag">CHILL</span>
+                            </div>
+                            <button class="pixel-button-small w-full bg-indigo-600 hover:bg-indigo-700">
+                                <span class="pixel-font text-xs">PLAY NOW</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative z-10 py-20 px-6 bg-gray-800 bg-opacity-50">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl md:text-5xl pixel-font text-center mb-12 glitch" data-text="ABOUT US">
+                ABOUT US
+            </h2>
+            <div class="pixel-border bg-gray-900 bg-opacity-70 p-8">
+                <p class="text-lg mb-6 pixel-font-small">
+                    Welcome to the ultimate showcase of pixelated 3D gaming experiences! We create immersive worlds where retro aesthetics meet modern gameplay.
+                </p>
+                <p class="text-lg mb-6 pixel-font-small">
+                    Our mission is to bring back the charm of classic pixel art while pushing the boundaries of 3D game design. Every game is crafted with passion, creativity, and a love for gaming culture.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                    <div class="text-center pixel-border p-6 bg-gray-800">
+                        <div class="text-4xl mb-3">🎮</div>
+                        <h3 class="pixel-font text-lg mb-2 text-cyan-400">10+ GAMES</h3>
+                        <p class="pixel-font-small text-sm">Unique experiences</p>
+                    </div>
+                    <div class="text-center pixel-border p-6 bg-gray-800">
+                        <div class="text-4xl mb-3">👥</div>
+                        <h3 class="pixel-font text-lg mb-2 text-cyan-400">50K+ PLAYERS</h3>
+                        <p class="pixel-font-small text-sm">Active community</p>
+                    </div>
+                    <div class="text-center pixel-border p-6 bg-gray-800">
+                        <div class="text-4xl mb-3">⭐</div>
+                        <h3 class="pixel-font text-lg mb-2 text-cyan-400">4.8 RATING</h3>
+                        <p class="pixel-font-small text-sm">Player satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative z-10 py-20 px-6">
+        <div class="container mx-auto max-w-2xl">
+            <h2 class="text-3xl md:text-5xl pixel-font text-center mb-12 glitch" data-text="CONTACT">
+                CONTACT
+            </h2>
+            <div class="pixel-border bg-gray-900 bg-opacity-70 p-8">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block pixel-font text-sm mb-2 text-cyan-400">NAME</label>
+                        <input type="text" class="pixel-input w-full" placeholder="Enter your name">
+                    </div>
+                    <div>
+                        <label class="block pixel-font text-sm mb-2 text-cyan-400">EMAIL</label>
+                        <input type="email" class="pixel-input w-full" placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label class="block pixel-font text-sm mb-2 text-cyan-400">MESSAGE</label>
+                        <textarea class="pixel-input w-full h-32" placeholder="Your message..."></textarea>
+                    </div>
+                    <button type="submit" class="pixel-button-large w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                        <span class="pixel-font text-sm">SEND MESSAGE</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-8 px-6 pixel-border-top bg-gray-900 bg-opacity-90">
+        <div class="container mx-auto text-center">
+            <p class="pixel-font-small text-sm text-gray-400">
+                © 2025 PIXEL GAMES STUDIO. ALL RIGHTS RESERVED.
+            </p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-colors">TWITTER</a>
+                <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-colors">DISCORD</a>
+                <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-colors">YOUTUBE</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

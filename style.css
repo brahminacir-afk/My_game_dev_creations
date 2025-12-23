@@ -1,0 +1,450 @@
+/* Pixel Font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.6;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.pixel-font {
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.6;
+    letter-spacing: 2px;
+}
+
+.pixel-font-small {
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+/* Animated Background */
+.pixel-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(45deg, #1a1a2e 25%, transparent 25%),
+        linear-gradient(-45deg, #1a1a2e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1a2e 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1a2e 75%);
+    background-size: 60px 60px;
+    background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+    animation: pixelMove 20s linear infinite;
+    opacity: 0.1;
+}
+
+@keyframes pixelMove {
+    0% { background-position: 0 0, 0 30px, 30px -30px, -30px 0px; }
+    100% { background-position: 60px 60px, 60px 90px, 90px 30px, 30px 60px; }
+}
+
+/* Stars */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 60px 70px, #fff, transparent),
+        radial-gradient(1px 1px at 50px 50px, #ddd, transparent),
+        radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 90px 10px, #eee, transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: starsMove 60s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes starsMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* Floating Pixels */
+.floating-pixels {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.floating-pixels::before,
+.floating-pixels::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #00ffff;
+    box-shadow: 
+        100px 200px #ff00ff,
+        300px 100px #00ff00,
+        500px 300px #ffff00,
+        700px 150px #ff0000,
+        200px 400px #00ffff,
+        600px 500px #ff00ff,
+        400px 50px #00ff00;
+    animation: float 15s linear infinite;
+    opacity: 0.3;
+}
+
+.floating-pixels::after {
+    animation-delay: -7.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    25% { transform: translateY(-100px) translateX(50px); }
+    50% { transform: translateY(-200px) translateX(-30px); }
+    75% { transform: translateY(-150px) translateX(70px); }
+}
+
+/* Pixel Borders */
+.pixel-border {
+    border: 4px solid;
+    border-image: 
+        repeating-linear-gradient(
+            45deg,
+            #00ffff 0px,
+            #00ffff 10px,
+            #ff00ff 10px,
+            #ff00ff 20px
+        ) 4;
+    box-shadow: 
+        0 0 10px rgba(0, 255, 255, 0.5),
+        inset 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.pixel-border-top {
+    border-top: 4px solid #00ffff;
+    box-shadow: 0 -2px 10px rgba(0, 255, 255, 0.5);
+}
+
+.pixel-border-bottom {
+    border-bottom: 4px solid #00ffff;
+    box-shadow: 0 2px 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Glitch Effect */
+.glitch {
+    position: relative;
+    animation: glitch-skew 5s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 31px, 0); }
+    20% { clip: rect(70px, 9999px, 71px, 0); }
+    40% { clip: rect(30px, 9999px, 130px, 0); }
+    60% { clip: rect(90px, 9999px, 140px, 0); }
+    80% { clip: rect(50px, 9999px, 20px, 0); }
+    100% { clip: rect(60px, 9999px, 80px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 119px, 0); }
+    20% { clip: rect(90px, 9999px, 10px, 0); }
+    40% { clip: rect(140px, 9999px, 80px, 0); }
+    60% { clip: rect(20px, 9999px, 50px, 0); }
+    80% { clip: rect(100px, 9999px, 130px, 0); }
+    100% { clip: rect(30px, 9999px, 90px, 0); }
+}
+
+@keyframes glitch-skew {
+    0% { transform: skew(0deg); }
+    10% { transform: skew(-2deg); }
+    20% { transform: skew(2deg); }
+    30% { transform: skew(0deg); }
+    100% { transform: skew(0deg); }
+}
+
+/* Buttons */
+.pixel-button-large {
+    display: inline-block;
+    padding: 16px 32px;
+    border: 4px solid #000;
+    box-shadow: 
+        4px 4px 0 #000,
+        0 0 20px rgba(0, 255, 255, 0.5);
+    transition: all 0.1s;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.pixel-button-large:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 
+        2px 2px 0 #000,
+        0 0 30px rgba(0, 255, 255, 0.8);
+}
+
+.pixel-button-large:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.pixel-button-small {
+    padding: 12px 24px;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    transition: all 0.1s;
+    cursor: pointer;
+}
+
+.pixel-button-small:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.pixel-button-small:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #000;
+}
+
+/* Game Cards */
+.game-card {
+    background: rgba(17, 24, 39, 0.9);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(0, 255, 255, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.5s;
+}
+
+.game-card:hover::before {
+    left: 100%;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 10px 30px rgba(0, 255, 255, 0.3),
+        0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+.game-card-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.game-image-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%;
+    overflow: hidden;
+}
+
+.game-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(30deg); }
+}
+
+.placeholder-icon {
+    font-size: 4rem;
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Tags */
+.pixel-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0, 255, 255, 0.2);
+    border: 2px solid #00ffff;
+    font-size: 0.65rem;
+    font-family: 'Press Start 2P', cursive;
+    color: #00ffff;
+}
+
+/* Pixel Character */
+.pixel-character {
+    width: 64px;
+    height: 64px;
+    background: 
+        linear-gradient(to right, transparent 40%, #00ffff 40%, #00ffff 60%, transparent 60%),
+        linear-gradient(to bottom, transparent 20%, #ff00ff 20%, #ff00ff 40%, transparent 40%),
+        linear-gradient(to bottom, transparent 60%, #ffff00 60%, #ffff00 80%, transparent 80%);
+    animation: characterJump 1s ease infinite;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+@keyframes characterJump {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(-5deg); }
+    75% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Input Fields */
+.pixel-input {
+    background: rgba(0, 0, 0, 0.5);
+    border: 3px solid #00ffff;
+    padding: 12px;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.75rem;
+    transition: all 0.3s;
+}
+
+.pixel-input:focus {
+    outline: none;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    border-color: #ff00ff;
+}
+
+/* Typing Effect */
+.typing-effect {
+    overflow: hidden;
+    border-right: 3px solid #00ffff;
+    white-space: nowrap;
+    animation: typing 3s steps(30) 1s infinite, blink 0.75s step-end infinite;
+    display: inline-block;
+}
+
+@keyframes typing {
+    0%, 100% { width: 0; }
+    50% { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* Hero Title */
+.hero-title {
+    text-shadow: 
+        3px 3px 0 #ff00ff,
+        6px 6px 0 #00ffff,
+        9px 9px 20px rgba(0, 255, 255, 0.5);
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .pixel-font {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+    
+    .pixel-font-small {
+        font-size: 0.6rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem !important;
+    }
+}
+
+/* Loading Animation */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* 3D Transform Effects */
+.game-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.game-card:hover .game-card-inner {
+    transform: rotateY(5deg) rotateX(5deg);
+}
+
+/* Scanline Effect */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.1;
+}
